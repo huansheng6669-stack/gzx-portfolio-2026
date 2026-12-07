@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>郭泽欣 · AIGC 作品集在线演示</title>
+<style>
+  :root { --ink:#252e28; --ochre:#b87b42; --sage:#6b7a52; --cream:#f2efe8; --card:#fbfaf6; --gray:#6b6f69; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--cream); color:var(--ink); font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif; line-height:1.6; }
+  .wrap { max-width:960px; margin:0 auto; padding:48px 24px 64px; }
+  header { border-bottom:1px solid rgba(37,46,40,.25); padding-bottom:20px; margin-bottom:36px; }
+  .eyebrow { letter-spacing:.25em; font-size:12px; color:var(--ochre); text-transform:uppercase; }
+  h1 { font-family:"Noto Serif SC","Songti SC","SimSun",serif; font-weight:600; font-size:34px; margin-top:8px; }
+  header p { color:var(--gray); margin-top:6px; }
+  section { background:var(--card); border:1px solid rgba(37,46,40,.12); border-left:4px solid var(--ochre); padding:24px 28px; margin-bottom:28px; }
+  section.game { border-left-color:var(--sage); }
+  .num { font-family:Georgia,serif; font-style:italic; color:var(--ochre); font-size:20px; margin-right:10px; }
+  section.game .num { color:var(--sage); }
+  h2 { font-size:22px; font-weight:600; display:inline; }
+  .sub { color:var(--gray); font-size:14px; margin:4px 0 16px 36px; }
+  video { width:100%; border-radius:4px; background:#000; display:block; }
+  .btns { display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; }
+  .btn { display:inline-block; padding:12px 26px; background:var(--sage); color:#fff; text-decoration:none; border-radius:3px; font-weight:500; }
+  .btn.ghost { background:transparent; color:var(--sage); border:1px solid var(--sage); }
+  .note { font-size:13px; color:var(--gray); margin-top:14px; }
+  .keys { font-size:14px; margin-top:12px; }
+  .keys span { display:inline-block; background:rgba(37,46,40,.08); border-radius:3px; padding:1px 8px; margin:2px 4px 2px 0; font-family:Consolas,monospace; }
+  footer { font-size:12px; color:var(--gray); text-align:center; margin-top:40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Guo Zexin · AIGC Portfolio 2026</div>
+  <h1>作品集在线演示</h1>
+  <p>本页对应作品集 PDF 中的两个动态作品：AI 短片《城市美容师》与 HTML5 游戏《神域决战 2.0》。</p>
+</header>
+
+<section>
+  <div><span class="num">02</span><h2>AI 短片《城市美容师》· 30 秒</h2></div>
+  <div class="sub">6 镜 × 5 秒 · 即梦 Seedance 2.5 生成 · 剪映后期 · 全片无对白</div>
+  <video controls playsinline preload="metadata" src="video/city-beauticians.mp4"></video>
+  <p class="note">若加载较慢，请稍候几秒；建议开启声音观看。</p>
+</section>
+
+<section class="game">
+  <div><span class="num">03</span><h2>HTML5 格斗游戏《神域决战 2.0》</h2></div>
+  <div class="sub">太阳神 VS 冥王哈迪斯 · 纯 HTML5 + Canvas 2D · 零安装，打开即玩</div>
+  <p>点击下方按钮在新标签页进入游戏。推荐使用电脑端 Chrome / Edge 浏览器，键盘操作。</p>
+  <div class="keys">
+    <span>A / D</span>移动　<span>W</span>跳跃　<span>S</span>防御　<span>J</span>攻击　<span>K</span>重击　<span>L</span>必杀　<span>空格</span>闪避　<span>P / Esc</span>暂停
+  </div>
+  <div class="btns">
+    <a class="btn" href="game/" target="_blank" rel="noopener">进入游戏</a>
+  </div>
+  <p class="note">说明：角色与场景为 AI 生成后离线抠图，音频为程序化合成；玩法、美术方向、测试反馈与代码实现由本人完成。</p>
+</section>
+
+<footer>郭泽欣 · AIGC 作品集 2026 · 本页仅用于求职作品展示</footer>
+
+</div>
+</body>
+</html>

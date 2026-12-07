@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>神域决战：太阳神 VS 冥王哈迪斯</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage-wrap">
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <!-- 战斗 HUD -->
+    <div id="hud" class="hidden">
+      <div id="hud-top">
+        <div class="hud-side hud-left">
+          <img class="portrait portrait-sun" src="assets/characters/portrait_sun.png" alt="太阳神头像">
+          <div class="bar-block">
+            <div class="fighter-name name-sun">太阳神 · 阿波罗</div>
+            <div class="hp-shell hp-shell-sun"><div id="hp-sun" class="hp-fill hp-sun"></div><div id="hp-sun-lag" class="hp-lag"></div></div>
+            <div class="energy-shell"><div id="energy-sun" class="energy-fill"></div><span id="energy-label" class="energy-label">神力</span></div>
+          </div>
+        </div>
+        <div id="hud-center">
+          <div id="timer">99</div>
+          <div id="vs-badge">VS</div>
+        </div>
+        <div class="hud-side hud-right">
+          <div class="bar-block">
+            <div class="fighter-name name-hades">冥王 · 哈迪斯</div>
+            <div class="hp-shell hp-shell-hades"><div id="hp-hades" class="hp-fill hp-hades"></div><div id="hp-hades-lag" class="hp-lag"></div></div>
+            <div class="energy-shell energy-shell-hades"><div id="energy-hades" class="energy-fill energy-fill-hades"></div><span class="energy-label">冥能</span></div>
+            <div id="ai-state-line"><span id="ai-state">观察中</span><span id="rage-tag" class="hidden">狂暴</span></div>
+          </div>
+          <img class="portrait portrait-hades" src="assets/characters/portrait_hades.png" alt="哈迪斯头像">
+        </div>
+      </div>
+      <div id="match-bar">
+        <span id="round-label">ROUND 1</span>
+        <span id="score-line"><span class="score-name score-sun-name">太阳神</span> <span id="score-sun">0</span> : <span id="score-hades">0</span> <span class="score-name score-hades-name">哈迪斯</span></span>
+        <span id="scene-label">神域白昼竞技场</span>
+      </div>
+      <div id="combo-box" class="hidden"><span id="combo-num">0</span><span class="combo-label">连击</span></div>
+      <div id="special-hint">L 必杀 · <span id="special-status">神力凝聚中</span></div>
+      <div id="pause-hint">P / Esc 暂停</div>
+      <div id="low-hp-vignette" class="hidden"></div>
+    </div>
+
+    <!-- 开场 / KO 播报 -->
+    <div id="announce" class="hidden"><span id="announce-text">FIGHT!</span></div>
+
+    <!-- 开始界面 -->
+    <div id="screen-start" class="screen">
+      <div class="title-block">
+        <div class="title-glow"></div>
+        <h1 class="game-title">神域决战</h1>
+        <div class="game-subtitle">太阳神 <span class="vs-inline">VS</span> 冥王哈迪斯</div>
+        <div class="title-rule"></div>
+      </div>
+      <div class="menu-buttons">
+        <button id="btn-start" class="btn btn-gold" type="button">开 始 战 斗（BO3）</button>
+        <button id="btn-practice" class="btn btn-dark" type="button">练 习 模 式</button>
+        <button id="btn-controls" class="btn btn-dark" type="button">操 作 说 明</button>
+        <div class="sound-row">
+          <button id="btn-sound" class="btn btn-small" type="button" aria-pressed="true">音效：开</button>
+          <label class="vol-label" for="vol-slider">音量</label>
+          <input id="vol-slider" type="range" min="0" max="100" value="80">
+        </div>
+      </div>
+      <div class="start-footer">离线单机 · 玩家操控太阳神 · 电脑操控哈迪斯</div>
+    </div>
+
+    <!-- 操作说明 -->
+    <div id="screen-controls" class="screen hidden">
+      <h2 class="panel-title">操作说明</h2>
+      <table class="controls-table">
+        <tr><th>按键</th><th>功能</th><th>说明</th></tr>
+        <tr><td>A / D</td><td>左右移动</td><td>按住 Shift 或双击方向键奔跑</td></tr>
+        <tr><td>W</td><td>跳跃</td><td>空中可按 J / K 发动空中攻击</td></tr>
+        <tr><td>S</td><td>防御</td><td>减免 80% 伤害，防御时不能移动</td></tr>
+        <tr><td>J</td><td>普通攻击</td><td>连按可衔接三段连招</td></tr>
+        <tr><td>K</td><td>重击</td><td>伤害高、前摇长，可被闪避</td></tr>
+        <tr><td>L</td><td>必杀 · 太阳审判</td><td>神力条满 100 时释放</td></tr>
+        <tr><td>空格</td><td>快速闪避</td><td>短暂无敌，有冷却</td></tr>
+        <tr><td>P / Esc</td><td>暂停 / 继续</td><td>暂停菜单可重开或返回标题</td></tr>
+      </table>
+      <p class="controls-tip">哈迪斯血量低于 50% 会加强防守与反击，低于 30% 进入<b>狂暴状态</b>！<br>每局 90 秒，三局两胜；1:1 时进入诸神黄昏·暴雨决战。连招中按 L 可用必杀收尾（需能量满）。</p>
+      <p class="controls-tip">练习模式：R 重置位置 · H 恢复血量能量 · T 开关哈迪斯行动。</p>
+      <button id="btn-controls-back" class="btn btn-gold" type="button">返 回</button>
+    </div>
+
+    <!-- 暂停 -->
+    <div id="screen-pause" class="screen hidden">
+      <h2 class="panel-title">战斗暂停</h2>
+      <div class="menu-buttons">
+        <button id="btn-resume" class="btn btn-gold" type="button">继 续 战 斗</button>
+        <button id="btn-pause-restart" class="btn btn-dark" type="button">重 新 开 始</button>
+        <button id="btn-pause-menu" class="btn btn-dark" type="button">返回标题</button>
+        <div class="sound-row">
+          <button id="btn-sound-pause" class="btn btn-small" type="button" aria-pressed="true">音效：开</button>
+          <label class="vol-label" for="vol-slider-pause">音量</label>
+          <input id="vol-slider-pause" type="range" min="0" max="100" value="80">
+        </div>
+      </div>
+    </div>
+
+    <!-- 结束 -->
+    <div id="screen-end" class="screen hidden">
+      <h2 id="end-title" class="end-title">VICTORY</h2>
+      <div id="end-sub" class="end-sub">太阳神的光辉照耀神域！</div>
+      <div id="end-stats" class="end-stats"></div>
+      <div class="menu-buttons">
+        <button id="btn-rematch" class="btn btn-gold" type="button">再 来 一 局</button>
+        <button id="btn-end-menu" class="btn btn-dark" type="button">返回开始界面</button>
+      </div>
+    </div>
+
+    <!-- VS 开场 -->
+    <div id="screen-vs" class="screen hidden">
+      <div class="vs-layout">
+        <div class="vs-side vs-sun">
+          <img class="vs-portrait" src="assets/characters/portrait_sun.png" alt="太阳神">
+          <div class="vs-name vs-name-sun">太阳神 · 阿波罗</div>
+          <div class="vs-tag">玩家 · 灵活连击型</div>
+        </div>
+        <div class="vs-mark">VS</div>
+        <div class="vs-side vs-hades">
+          <img class="vs-portrait" src="assets/characters/portrait_hades.png" alt="哈迪斯">
+          <div class="vs-name vs-name-hades">冥王 · 哈迪斯</div>
+          <div class="vs-tag">AI · 重型压制型</div>
+        </div>
+      </div>
+      <div class="vs-bo3">BEST OF 3 · 三局两胜 · 1:1 触发诸神黄昏暴雨决战</div>
+    </div>
+
+    <!-- 练习模式工具条 -->
+    <div id="practice-bar" class="hidden">
+      <button id="btn-pr-reset" class="btn btn-small" type="button">重置位置(R)</button>
+      <button id="btn-pr-heal" class="btn btn-small" type="button">恢复状态(H)</button>
+      <button id="btn-pr-ai" class="btn btn-small" type="button">AI开关(T) <span id="practice-ai-state">AI:开</span></button>
+      <button id="btn-pr-exit" class="btn btn-small" type="button">退出练习</button>
+    </div>
+
+    <!-- 加载 -->
+    <div id="screen-loading" class="screen">
+      <div class="loading-text">正在召唤诸神…</div>
+      <div class="loading-bar"><div id="loading-fill"></div></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/asset_manifest.js"></script>
+<script src="js/loader.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/fighter.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
